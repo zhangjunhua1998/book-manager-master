@@ -143,7 +143,7 @@ public class BorrowService {
      * @param userId 用户id
      * @param bookId 图书id
      */
-    public Borrow findBorrowByUserIdAndBookId(int userId,int bookId) {
+    public Borrow findBorrowByUserIdAndBookId(int userId,long bookId) {
         return borrowMapper.findBorrowByUserIdAndBookId(userId,bookId);
     }
 

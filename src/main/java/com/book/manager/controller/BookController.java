@@ -1,6 +1,9 @@
 package com.book.manager.controller;
 
+import com.book.manager.IService.BookIService;
+import com.book.manager.dto.BookDto;
 import com.book.manager.entity.Book;
+import com.book.manager.entity.Users;
 import com.book.manager.service.BookService;
 import com.book.manager.util.R;
 import com.book.manager.util.http.CodeEnum;
@@ -8,10 +11,13 @@ import com.book.manager.util.ro.PageIn;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Date;
+import java.util.List;
+import java.util.Map;
 
 /**
  * @Description 用户管理
@@ -26,6 +32,9 @@ public class BookController {
     @Autowired
     private BookService bookService;
 
+    @Autowired
+    private BookIService bookIService;
+
     @ApiOperation("图书搜索列表")
     @PostMapping("/list")
     public R getBookList(@RequestBody PageIn pageIn) {
@@ -34,6 +43,58 @@ public class BookController {
         }
 
         return R.success(CodeEnum.SUCCESS,bookService.getBookList(pageIn));
+    }
+
+    @ApiOperation("图书搜索列表")
+    @GetMapping("/getBookList")
+    public List<Book> getAllBook() {
+        return bookIService.list();
+    }
+
+    @ApiOperation("图书搜索列表")
+    @GetMapping("/findAllBook")
+    public List<Book> findAllBook() {
+        List<Book> bookList = bookService.findAllBook();
+        return bookList;
+    }
+
+    @ApiOperation("MyBatis-Plus按照size范围搜索图书")
+    @GetMapping("/getBookBySize")
+    public R getBookBySize() {
+        return R.success(CodeEnum.SUCCESS, bookIService.getBookBySize());
+    }
+
+    @ApiOperation("MyBatis-Plus添加图书")
+    @PostMapping("/save")
+    public R saveBook(@RequestBody Book book) {
+        return R.success(CodeEnum.SUCCESS, bookService.saveBook(book));
+    }
+
+    @ApiOperation("MyBatis-Plus使用Dto接收前端参数添加图书")
+    @PostMapping("/saveBookByDto")
+    public R saveBookByDto(@RequestBody BookDto bookDto) {
+        return R.success(CodeEnum.SUCCESS, bookIService.saveBookByDto(bookDto));
+    }
+
+    @ApiOperation("MyBatis-Plus通过selectMaps方法查询图书")
+    @GetMapping("/getBookByMaps")
+    public R getBookByMaps() {
+        List<Map<String, Object>> maps = bookIService.getBookByMaps();
+
+        return R.success(CodeEnum.SUCCESS, maps);
+    }
+
+    @ApiOperation("在BookMapper中实验根据用户id查询用户")
+    @GetMapping("/findUserById")
+    public Users findUserById(@RequestParam Integer id) {
+        return bookService.findUserById(id);
+    }
+
+
+    @ApiOperation("查找图书作者")
+    @GetMapping("/findBookAuthorById")
+    public String findBookAuthorById(@RequestParam Long id) {
+        return bookService.findBookAuthorById(id);
     }
 
     @ApiOperation("添加图书")

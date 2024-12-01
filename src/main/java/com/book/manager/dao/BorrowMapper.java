@@ -22,7 +22,7 @@ public interface BorrowMapper {
     int updateBorrow(Borrow borrow);
 
     @Select("select * from borrow where user_id = #{userId} and book_id = #{bookId}")
-    Borrow findBorrowByUserIdAndBookId(@Param("userId") Integer userId, @Param("bookId") Integer bookId);
+    Borrow findBorrowByUserIdAndBookId(@Param("userId") Integer userId, @Param("bookId") Long bookId);
 
     int updateBor(Map<String,Object> map);
 }

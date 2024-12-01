@@ -28,7 +28,7 @@ public class Book {
     @ApiModelProperty("主键")
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private Long id;
 
     @ApiModelProperty("图书ISBN编码")
     private String isbn;
@@ -45,11 +45,11 @@ public class Book {
     @ApiModelProperty("翻译")
     private String translate;
 
-    public Integer getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(Integer id) {
+    public void setId(Long id) {
         this.id = id;
     }
 

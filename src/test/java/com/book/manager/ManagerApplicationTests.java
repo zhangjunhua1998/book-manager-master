@@ -1,10 +1,14 @@
 package com.book.manager;
 
+import com.book.manager.dao.BookMapper;
+import com.book.manager.dao.UsersMapper;
 import com.book.manager.entity.Book;
 import com.book.manager.entity.Users;
+import com.book.manager.repos.BookRepository;
 import com.book.manager.service.BookService;
 import com.book.manager.service.UserService;
-import org.junit.Test;
+//import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
@@ -18,12 +22,12 @@ public class ManagerApplicationTests {
 	private BookService bookService;
 
 	@Autowired
-	private UserService userService;
+	private UsersMapper usersMapper;
 
 
 	@Test
 	public void contextLoads() {
-		for (int i = 0; i < 15; i++) {
+		for (int i = 40; i < 42; i++) {
 			Book book = new Book();
 			book.setIsbn("121312"+i);
 			book.setAuthor("Jason"+i);
@@ -33,24 +37,9 @@ public class ManagerApplicationTests {
 			book.setPublish("北京邮电出版社分社"+i);
 			book.setSize(i);
 			book.setTranslate("翻译者"+i);
-//			book.setType(0);
+			book.setType("文化");
 			book.setPublishTime(new Date());
 			bookService.addBook(book);
-
-			Users user = new Users();
-			user.setSize(i);
-			user.setAddress("北京街道"+i);
-			user.setAvatar("avatar"+i+".jpg");
-			user.setBirthday(new Date());
-			user.setEmail("demo"+i+"@163.com");
-			user.setIdentity(0);
-			user.setIsAdmin(0);
-			user.setNickname("admin"+i);
-			user.setUsername("admin"+i);
-			user.setPassword("123"+i);
-			userService.addUser(user);
 		}
-
 	}
-
 }

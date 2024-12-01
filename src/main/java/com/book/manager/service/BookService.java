@@ -2,8 +2,11 @@ package com.book.manager.service;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.date.DateUtil;
+import com.baomidou.mybatisplus.extension.service.IService;
 import com.book.manager.dao.BookMapper;
+import com.book.manager.dao.UsersMapper;
 import com.book.manager.entity.Book;
+import com.book.manager.entity.Users;
 import com.book.manager.repos.BookRepository;
 import com.book.manager.util.vo.BookOut;
 import com.book.manager.util.vo.PageOut;
@@ -32,6 +35,26 @@ public class BookService {
     @Autowired
     private BookMapper bookMapper;
 
+
+    public Book saveBook(Book book) {
+        bookMapper.insert(book);
+        return book;
+    }
+
+    public String findBookAuthorById(Long id) {
+        String author = bookMapper.findBookAuthorById(id);
+        return author;
+    }
+
+    public List<Book> findAllBook() {
+        List<Book> bookList = bookMapper.findAllBook();
+        return bookList;
+    }
+
+    public Users findUserById(Integer id) {
+        Users users = bookMapper.findUserById(id);
+        return users;
+    }
 
     /**
      * 添加用户
